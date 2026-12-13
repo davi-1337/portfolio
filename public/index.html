@@ -20,38 +20,74 @@
     <link rel="icon" href="/assets/ball.png" type="image/png" />
     <link rel="preload" as="font" href="/assets/space-grotesk.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="font" href="/assets/ibm-plex-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/signature.svg" as="image" />
     <script src="/app.js"></script>
+    <script defer src="/polar.js"></script>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <a class="skip" href="#intro"
       ><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a
     >
-    <header>
-      <a class="home" href="#top">davi.fly</a>
-      <nav aria-label="Menu">
-        <a href="#research"><span lang="pt">pesquisa</span><span lang="en">research</span></a>
-        <a href="#projects"><span lang="pt">projetos</span><span lang="en">projects</span></a>
-        <a class="blog" href="https://davi-1337.github.io/"
-          >blog<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
-        ></a>
-      </nav>
+    <div class="polar" role="group" aria-label="Antártida / Antarctica">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wildlife">
+        <button
+          id="comet"
+          data-pt="Pedir uma estrela cadente"
+          data-en="Wish for a shooting star"
+          aria-label="Wish for a shooting star"
+        ></button>
+        <button
+          id="fisher"
+          data-pt="Pescar com o pinguim"
+          data-en="Go fishing with the penguin"
+          aria-label="Go fishing with the penguin"
+        ></button>
+        <button
+          id="hopper"
+          data-pt="Fazer o pinguim de cachecol pular"
+          data-en="Make the penguin in a scarf jump"
+          aria-label="Make the penguin in a scarf jump"
+        ></button>
+        <button
+          id="chick"
+          data-pt="Brincar com o filhote"
+          data-en="Play with the chick"
+          aria-label="Play with the chick"
+        ></button>
+        <button
+          id="igloo"
+          data-pt="Luz do iglu"
+          data-en="Igloo light"
+          aria-label="Igloo light"
+          aria-pressed="true"
+        ></button>
+      </div>
       <div class="preferences">
+        <button id="motion" data-pt="Pausar animação" data-en="Pause animation" aria-label="Pause animation">
+          <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#pause" /></svg>
+        </button>
         <div class="languages" role="group" aria-label="Idioma / Language">
-          <button data-lang="pt" title="Português" aria-label="Português">PT</button>
-          <span aria-hidden="true">/</span>
-          <button data-lang="en" title="English" aria-label="English">EN</button>
+          <button data-lang="en" title="English" aria-label="English">
+            <img width="22" height="16" src="/assets/us.svg" alt="" />
+          </button>
+          <button data-lang="pt" title="Português" aria-label="Português">
+            <img width="22" height="16" src="/assets/br.svg" alt="" />
+          </button>
         </div>
         <button id="theme">
-          <svg class="sun" aria-hidden="true"><use href="/assets/icons.svg#sun" /></svg>
-          <svg class="moon" aria-hidden="true"><use href="/assets/icons.svg#moon" /></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/icons.svg?v=2#sun" /></svg>
+          <svg class="moon" aria-hidden="true"><use href="/assets/icons.svg?v=2#moon" /></svg>
         </button>
       </div>
-    </header>
+    </div>
     <main id="intro">
       <div class="bio">
         <div class="name">
-          <h1>Davi Matsuyama</h1>
+          <h1 class="signature">
+            <span>Davi Matsuyama</span><img src="/assets/signature.svg" width="625" height="120" alt="" />
+          </h1>
           <p class="alias">
             davi1337 <span>a.k.a.</span> bolabola <img src="/assets/ball.png" width="23" height="23" alt="" />
           </p>
@@ -62,12 +98,12 @@
         </button>
         <div class="intro">
           <p lang="pt">
-            Opa, sou o Davi! Sou estudante e amo ciência da computação. Pra mim, a parte mais daora é quando
-            um “ué, por que isso funciona assim?” vira uma tarde inteira lendo código.
+            Opa, sou o Davi! Sou estudante, moro no Brasil e amo ciência da computação. Pra mim, a parte mais
+            daora é quando um “ué, por que isso funciona assim?” vira uma tarde inteira lendo código.
           </p>
           <p lang="en">
-            Hey, I’m Davi! I’m a student and I love computer science. My favorite part is how a simple
-            “wait, why does it do that?” can turn into a whole afternoon of reading code.
+            Hey, I’m Davi! I’m a student based in Brazil and I love computer science. My favorite part is how
+            a simple “wait, why does it do that?” can turn into a whole afternoon of reading code.
           </p>
           <p lang="pt">
             Sou apaixonado por <strong>pesquisa de vulnerabilidades</strong>, principalmente em browsers.
@@ -75,33 +111,67 @@
             <strong>ML engineering</strong>.
           </p>
           <p lang="en">
-            I’m passionate about <strong>vulnerability research</strong>, especially in browsers.
-            I also play CTFs, and every day I dive a little deeper into <strong>AI research</strong>
-            and <strong>ML engineering</strong>.
+            I’m passionate about <strong>vulnerability research</strong>, especially in browsers. I also play
+            CTFs, and every day I dive a little deeper into <strong>AI research</strong> and
+            <strong>ML engineering</strong>.
+          </p>
+          <p lang="pt">
+            Amo pinguins, outros pássaros e animais esquisitos. Pra dormir, curto ouvir
+            <button class="ambient" aria-pressed="false" title="Ouvir o vento no gelo">
+              barulhos aleatórios
+              <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#audio" /></svg></button
+            >.
+          </p>
+          <p lang="en">
+            I love penguins, other birds and weird animals. I like falling asleep to
+            <button class="ambient" aria-pressed="false" title="Listen to the wind on the ice">
+              random sounds <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#audio" /></svg></button
+            >.
           </p>
         </div>
         <div class="links">
-          <a href="https://github.com/davi-1337"
-            ><svg aria-hidden="true"><use href="/assets/icons.svg#github" /></svg>GitHub</a
-          >
-          <a href="https://x.com/davi1337_"
-            ><svg aria-hidden="true"><use href="/assets/icons.svg#x" /></svg>Twitter</a
-          >
-          <a href="https://davi1337.gitbook.io/public"
-            ><svg aria-hidden="true"><use href="/assets/icons.svg#flag" /></svg>CTF writeups</a
-          >
+          <div class="profiles">
+            <a class="blog" href="https://davi-1337.github.io/"
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#journal" /></svg>Blog</a
+            >
+            <a href="https://github.com/davi-1337"
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#github" /></svg>GitHub</a
+            >
+            <a href="https://x.com/davi1337_"
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#x" /></svg>Twitter</a
+            >
+            <a href="https://davi1337.gitbook.io/public"
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#flag" /></svg>CTF writeups</a
+            >
+          </div>
+          <address id="contact" aria-label="Contato / Contact">
+            <a href="mailto:me@davi.fly"
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#mail" /></svg>me@davi.fly</a
+            >
+            <button
+              id="discord"
+              data-pt="Copiar usuário do Discord, selfxss"
+              data-en="Copy Discord username, selfxss"
+              aria-label="Copy Discord username, selfxss"
+            >
+              <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#discord" /></svg><span>selfxss</span>
+            </button>
+            <span id="copied" role="status" hidden
+              ><span lang="pt">Copiado!</span><span lang="en">Copied!</span></span
+            >
+          </address>
         </div>
       </div>
       <section id="research">
         <h2>
-          <svg aria-hidden="true"><use href="/assets/icons.svg#shield" /></svg><span lang="pt">Pesquisa</span
-          ><span lang="en">Research</span>
+          <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#shield" /></svg
+          ><span lang="pt">Pesquisa</span><span lang="en">Research</span>
         </h2>
         <article>
           <div class="entry">
             <h3>
               <a href="https://davi-1337.github.io/posts/out-of-tune-cve-2026-3540.html"
-                >CVE-2026-3540<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+                >CVE-2026-3540<svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
               ></a>
             </h3>
             <span class="meta">Google Chrome · WebAudio</span>
@@ -117,25 +187,25 @@
           <div class="resources">
             <a href="https://davi-1337.github.io/posts/out-of-tune-cve-2026-3540.html"
               ><span lang="pt">Ler Out of Tune</span><span lang="en">Read Out of Tune</span
-              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
             <a
               href="https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop.html#:~:text=CVE%2D2026%2D3540"
-              >Chrome Releases <svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              >Chrome Releases <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
           </div>
         </article>
       </section>
       <section id="projects">
         <h2>
-          <svg aria-hidden="true"><use href="/assets/icons.svg#code" /></svg><span lang="pt">Projetos</span
-          ><span lang="en">Projects</span>
+          <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#code" /></svg
+          ><span lang="pt">Projetos</span><span lang="en">Projects</span>
         </h2>
         <article id="jaatufa">
           <div class="entry">
             <h3>
               <a href="https://github.com/davi-1337/jaatufa"
-                >jaatufa<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+                >jaatufa<svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
               ></a>
             </h3>
             <span class="meta">Rust · AST</span>
@@ -155,7 +225,7 @@
           <div class="entry">
             <h3>
               <a href="/sopro/"
-                >Sopro<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+                >Sopro<svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
               ></a>
             </h3>
             <span class="meta">Python · MLX · ONNX</span>
@@ -173,21 +243,21 @@
           <div class="resources">
             <a href="/sopro/"
               ><span lang="pt">Ler artigo</span><span lang="en">Read post</span
-              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
             <a href="https://github.com/davi-1337/sopro"
-              >GitHub<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              >GitHub<svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
             <a href="https://huggingface.co/davia1337/Sopro-PTBR"
               ><span lang="pt">Modelo</span><span lang="en">Model</span
-              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
             <a href="https://github.com/davi-1337/sopro/blob/main/paper/sopro.pdf"
               ><span lang="pt">Relatório</span><span lang="en">Paper</span
-              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#external" /></svg
             ></a>
             <button id="listen" aria-expanded="false" aria-controls="samples">
-              <svg aria-hidden="true"><use href="/assets/icons.svg#audio" /></svg
+              <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#audio" /></svg
               ><span lang="pt">Ouvir exemplos</span><span lang="en">Listen to samples</span>
             </button>
           </div>
@@ -199,22 +269,22 @@
             <div class="voices" role="group" aria-label="Bento">
               <strong>Bento</strong>
               <button data-voice="bento-alegre" aria-pressed="false">
-                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#play" /></svg
                 ><span lang="pt">Alegre</span><span lang="en">Happy</span>
               </button>
               <button data-voice="bento-triste" aria-pressed="false">
-                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#play" /></svg
                 ><span lang="pt">Triste</span><span lang="en">Sad</span>
               </button>
             </div>
             <div class="voices" role="group" aria-label="Luma">
               <strong>Luma</strong>
               <button data-voice="luma-alegre" aria-pressed="false">
-                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#play" /></svg
                 ><span lang="pt">Alegre</span><span lang="en">Happy</span>
               </button>
               <button data-voice="luma-triste" aria-pressed="false">
-                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                <svg aria-hidden="true"><use href="/assets/icons.svg?v=2#play" /></svg
                 ><span lang="pt">Triste</span><span lang="en">Sad</span>
               </button>
             </div>
@@ -235,7 +305,7 @@
       >
       <a href="#top"
         ><span lang="pt">topo</span><span lang="en">top</span
-        ><svg aria-hidden="true"><use href="/assets/icons.svg#up" /></svg
+        ><svg aria-hidden="true"><use href="/assets/icons.svg?v=2#up" /></svg
       ></a>
     </footer>
   </body>
