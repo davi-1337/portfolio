@@ -92,18 +92,98 @@
             davi1337 <span>a.k.a.</span> bolabola <img src="/assets/ball.png" width="23" height="23" alt="" />
           </p>
         </div>
-        <button class="portrait" aria-pressed="false" aria-label="ASCII portrait">
-          <img width="400" height="400" src="/assets/davi.png" alt="Davi Matsuyama" />
-          <img width="400" height="400" src="/assets/scanlines.png" alt="" />
-        </button>
+        <div class="photo">
+          <button class="portrait" aria-pressed="false" aria-label="ASCII portrait">
+            <img width="400" height="400" src="/assets/davi.png" alt="Davi Matsuyama" />
+            <img width="400" height="400" src="/assets/scanlines.png" alt="" />
+          </button>
+          <button
+            id="toucan"
+            data-pt="Chamar o tucano de volta"
+            data-en="Call the toucan back"
+            aria-label="Call the toucan back"
+          >
+            <svg viewBox="0 0 44 36" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="plumes">
+                <path fill="#406395" d="M27 14h5v4h3v3h2v3h2v3h2v3h2v5h-5v-2h-3v-3h-3v-3h-3v-5h-2Z" />
+                <path fill="#101a35" d="M28 15h3v3h3v4h2v3h2v3h2v3h2v3h-3v-2h-3v-3h-3v-3h-3v-4h-2Z" />
+                <path fill="#080e1a" d="M29 22h2v2h2v3h2v3h2v3h-2v-1h-2v-3h-2v-3h-2Z" />
+                <path fill="#f1413a" d="M28 20h4v5h-2v1h-2Z" />
+              </g>
+              <path fill="#6287a3" d="M20 3h6v1h2v2h2v4h1v3h2v3h1v3h1v4h-5v1h-9v-1h-2v-2h-2v-4h-1V8h1V5h3Z" />
+              <path
+                fill="#0a1021"
+                d="M19 5h2V4h5v1h2v2h1v4h1v3h2v3h1v3h1v2h-4v1h-9v-1h-2v-2h-1v-4h-1V8h1V6h1Z"
+              />
+              <path fill="#feefc9" d="M18 8h6v2h1v6h-1v2h-2v2h-3v-2h-2v-5h1Z" />
+              <path fill="#fffdf4" d="M18 8h5v2h1v5h-1v2h-5v-2h-1v-4h1Z" />
+              <path fill="#ef6c28" d="M18 18h5v1h-2v1h-2v-1h-1Z" />
+              <g class="head">
+                <path fill="#f7a83f" d="M19 6h4v1h1v4h-1v1h-4v-1h-1V7h1Z" />
+                <path fill="#53bcc9" d="M20 7h3v4h-4V8h1Z" />
+                <path class="eye" fill="#08121d" d="M20 8h2v2h-2Z" />
+                <path fill="#ff9b1c" d="M4 8h2V7h3V6h8v1h1v7h-4v-1H8v-1H4v2H2v-4h2Z" />
+                <path fill="#ffdb5c" d="M4 8h2V7h3V6h8v2H8v1H4Z" />
+                <path fill="#ff6b18" d="M6 11h9v-1h3v4h-4v-1H9v-1H6Z" />
+                <path fill="#cd3c18" d="M8 12h10v1H8Z" />
+                <path fill="#19203b" d="M2 10h1V9h3v4H4v2H3v2H1v-5h1Z" />
+                <path fill="#44608a" d="M1 12h1v-2h1V9h1v2H3v2H2v3H1Z" />
+              </g>
+              <g class="wing-rest">
+                <path fill="#1c3153" d="M26 13h4v2h2v3h1v2h2v2h-4v-1h-3v-2h-2Z" />
+                <path fill="#345078" d="M26 14h4v1h1v1h-4v-1h-1Zm2 3h2v1h2v1h-3v-1h-1Z" />
+              </g>
+              <g class="wing-beat">
+                <path fill="#42648a" d="M25 15h2v-4h3V8h3V5h3V3h3V1h3v5h-2v3h-1v4h-3v2h-3v2h-8Z" />
+                <path
+                  fill="#132444"
+                  d="M26 15h2v-4h3V9h3V6h3V4h2V3h2v2h-2v3h-3v2h-3v2h-1v1h3v-2h3v2h-2v1h-3v2h-7Z"
+                />
+              </g>
+              <g class="feet">
+                <path fill="#638ea1" d="M21 22h2v2h-1v2h-2v-2h1Zm5 0h2v4h-2Z" />
+                <path fill="#9edcee" d="M19 25h5v1h-5Zm6 0h4v1h-4Z" />
+              </g>
+              <path
+                class="bird-heart"
+                fill="#ff627d"
+                d="M6 4h2v1h1V4h2v1h1v2h-1v1h-1v1H9v1H8V9H7V8H6V7H5V5h1Z"
+              />
+            </svg>
+          </button>
+        </div>
         <div class="intro">
           <p lang="pt">
-            Opa, sou o Davi! Sou estudante, moro no Brasil e amo ciência da computação. Pra mim, a parte mais
-            daora é quando um “ué, por que isso funciona assim?” vira uma tarde inteira lendo código.
+            Opa, sou o Davi! Sou estudante, moro no
+            <span class="country"
+              >Brasil
+              <button
+                class="country-flag"
+                aria-expanded="false"
+                aria-label="Horário de Brasília"
+                aria-controls="clock-pt"
+              >
+                <img src="/assets/br.svg" width="20" height="15" alt="" /></button
+              ><span class="zone" hidden id="clock-pt">Brasília <time></time></span
+            ></span>
+            e amo ciência da computação. Pra mim, a parte mais daora é quando um “ué, por que isso funciona
+            assim?” vira uma tarde inteira lendo código.
           </p>
           <p lang="en">
-            Hey, I’m Davi! I’m a student based in Brazil and I love computer science. My favorite part is how
-            a simple “wait, why does it do that?” can turn into a whole afternoon of reading code.
+            Hey, I’m Davi! I’m a student based in
+            <span class="country"
+              >Brazil
+              <button
+                class="country-flag"
+                aria-expanded="false"
+                aria-label="Time in Brasília"
+                aria-controls="clock-en"
+              >
+                <img src="/assets/br.svg" width="20" height="15" alt="" /></button
+              ><span class="zone" hidden id="clock-en">Brasília <time></time></span
+            ></span>
+            and I love computer science. My favorite part is how a simple “wait, why does it do that?” can
+            turn into a whole afternoon of reading code.
           </p>
           <p lang="pt">
             Sou apaixonado por <strong>pesquisa de vulnerabilidades</strong>, principalmente em browsers.

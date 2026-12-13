@@ -16,6 +16,8 @@ O HTML, o CSS e o JavaScript ficam em `public/`. Não há etapa de build. A prim
 
 Desenhei a assinatura em SVG. Os pinguins, o iglu e a aurora são desenhados em Canvas 2D em uma grade de 112 pixels de altura. O cenário pausa quando sai da tela e começa parado se o sistema pedir menos movimento. Dá pra interagir por toque, mouse ou teclado.
 
+Clique no tucano pra ver ele dar uma volta e pousar de novo na foto. A bandeira ao lado do nome do país mostra a hora de Brasília.
+
 O som de vento usa ruído filtrado com a Web Audio API. Ele só começa se você clicar em “random sounds” e para quando você ouve uma das vozes do Sopro.
 
 ## Cloudflare

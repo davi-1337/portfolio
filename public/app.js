@@ -59,6 +59,53 @@
     });
     update();
 
+    const countryButtons = document.querySelectorAll(".country-flag");
+    let clockTick;
+    function closeClock() {
+      clearInterval(clockTick);
+      countryButtons.forEach((b) => {
+        b.setAttribute("aria-expanded", false);
+        b.nextElementSibling.hidden = true;
+      });
+    }
+    countryButtons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const box = b.nextElementSibling;
+        const show = box.hidden;
+        closeClock();
+        if (!show) return;
+        const format = new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const tick = () => {
+          box.querySelector("time").textContent = format.format(new Date());
+        };
+        tick();
+        clockTick = setInterval(tick, 1000);
+        box.hidden = false;
+        b.setAttribute("aria-expanded", true);
+        box.style.marginRight = "0px";
+        const { left, right } = box.getBoundingClientRect();
+        box.style.marginRight =
+          (left < 10 ? left - 10 : Math.max(0, right - document.documentElement.clientWidth + 10)) + "px";
+      }),
+    );
+    if (countryButtons.length) {
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".country")) closeClock();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeClock();
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!e.target.closest(".country")) closeClock();
+      });
+      window.addEventListener("resize", closeClock);
+      window.addEventListener("pagehide", closeClock);
+    }
+
     const discord = document.querySelector("#discord");
     let feedback;
     discord?.addEventListener("click", async () => {

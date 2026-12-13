@@ -550,7 +550,77 @@
     prev = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  // Bank over the ice, turn, flare the wings and settle with the toes on the frame.
+  const bird = $("toucan");
+  const feathers = bird.querySelector("svg");
+  let flight, heartTimer;
+  function land() {
+    bird.classList.remove("flying");
+    flight = null;
+  }
+  function greet() {
+    bird.classList.add("happy");
+    clearTimeout(heartTimer);
+    heartTimer = setTimeout(() => bird.classList.remove("happy"), 1300);
+  }
+  function fly(arriving = false) {
+    if (flight) return;
+    if (paused || reduce.matches || !feathers.animate) {
+      if (!arriving) greet();
+      return;
+    }
+    const { left, top } = bird.getBoundingClientRect();
+    const dx = min(330, left * 0.73);
+    const dy = min(132, max(44, top * 0.54));
+    const path = [];
+    function pose(offset, x, y, scale, bank, direction = 1) {
+      const px = round(dx * x),
+        py = round(dy * y);
+      path.push({
+        offset,
+        transform: `translate(${px}px, ${py}px) rotate(${bank}deg) scale(${scale * direction}, ${scale})`,
+      });
+    }
+    if (!arriving) {
+      pose(0, 0, 0, 1, 0);
+      pose(0.05, 0, 0, 0.96, -3);
+      pose(0.16, -0.24, -0.49, 0.88, 17);
+      pose(0.31, -0.74, -0.97, 0.71, 5);
+      pose(0.4, -1, -1.04, 0.62, -4);
+    }
+    // The first approach starts in the distance. Return trips start on the portrait.
+    pose(0.401, -1, -1.04, 0.62, 4, -1);
+    pose(0.55, -0.62, -1.19, 0.74, -6, -1);
+    pose(0.68, -0.29, -0.86, 0.86, 12, -1);
+    pose(0.8, -0.048, -0.4, 0.96, 6, -1);
+    pose(0.801, -0.048, -0.4, 0.96, -6);
+    pose(0.87, -0.01, -0.22, 1, 5);
+    pose(0.92, 0, 0, 1, -4);
+    pose(0.95, 0, 0, 0.94, -2);
+    pose(1, 0, 0, 1, 0);
+    if (arriving) {
+      for (const p of path) p.offset = (p.offset - 0.401) / 0.599;
+      path[0].opacity = 0;
+      path[1].opacity = 1;
+    }
+    bird.classList.add("flying");
+    flight = feathers.animate(path, { duration: arriving ? 1320 : 2140, easing: "linear" });
+    flight.onfinish = () => {
+      land();
+      if (!arriving) greet();
+    };
+  }
+  bird.addEventListener("click", () => fly());
+  function park() {
+    if (flight) {
+      flight.cancel();
+      land();
+    }
+  }
+
   function updateMotion() {
+    bird.classList.toggle("still", paused);
+    if (paused) park();
     motion.dataset.pt = paused ? "Animar a paisagem" : "Pausar animação";
     motion.dataset.en = paused ? "Animate the landscape" : "Pause animation";
     motion.title = motion.dataset[document.documentElement.lang];
@@ -589,4 +659,13 @@
   }).observe(scene);
   document.addEventListener("visibilitychange", wake);
   updateMotion();
+  // Mobile browsers may fire a resize as the initial viewport settles or the address bar hides.
+  let widthAtLaunch = document.documentElement.clientWidth;
+  window.addEventListener("resize", () => {
+    const nextWidth = document.documentElement.clientWidth;
+    if (nextWidth !== widthAtLaunch) park();
+    widthAtLaunch = nextWidth;
+  });
+  window.addEventListener("pagehide", park);
+  fly(true);
 })();

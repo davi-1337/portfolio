@@ -253,11 +253,14 @@ h1 {
 .alias img {
   width: 1.42em;
 }
-.portrait {
+.photo {
   grid-area: portrait;
-  display: grid;
   position: relative;
   margin-top: 0.42rem;
+}
+.portrait {
+  display: grid;
+  position: relative;
   border-radius: 4px;
   overflow: hidden;
   aspect-ratio: 1;
@@ -465,7 +468,7 @@ footer span:first-child {
     column-gap: 1rem;
     align-items: center;
   }
-  .portrait {
+  .photo {
     margin: 0;
   }
   .alias {
@@ -800,5 +803,123 @@ progress::-moz-progress-bar {
     position: static;
     clip-path: none;
     white-space: normal;
+  }
+}
+
+.country {
+  position: relative;
+  white-space: nowrap;
+}
+.country-flag {
+  vertical-align: middle;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 -2px 2px 0;
+}
+.country-flag img {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #98aeb33d;
+}
+.zone {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: -0.5rem;
+  z-index: 1;
+  padding: 0.4rem 0.7rem;
+  background: var(--ink);
+  color: var(--bg);
+  font: 400 0.8rem/1.4 var(--mono);
+  border-radius: 3px;
+  box-shadow: 0 2px 7px #010c1c22;
+}
+.zone time {
+  color: inherit;
+  font: inherit;
+}
+#toucan {
+  position: absolute;
+  width: clamp(3.4rem, 6.3vw, 5.5rem);
+  aspect-ratio: 44/36;
+  right: 1%;
+  top: 0;
+  transform: translateY(-71.5%);
+  z-index: 1;
+}
+#toucan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+  overflow: visible;
+  transform-origin: 55% 71%;
+  pointer-events: none;
+}
+#toucan .wing-beat,
+#toucan .bird-heart {
+  display: none;
+}
+#toucan .wing-beat {
+  transform-origin: 26px 15px;
+}
+#toucan .plumes {
+  transform-origin: 28px 19px;
+}
+#toucan .eye {
+  transform-origin: 21px 9px;
+}
+#toucan.flying .wing-rest {
+  display: none;
+}
+#toucan.flying .wing-beat {
+  display: block;
+  animation: beat 0.16s steps(3) infinite alternate;
+}
+#toucan.flying .plumes {
+  transform: rotate(-28deg);
+}
+#toucan.happy .bird-heart {
+  display: block;
+  transform: translate(0, -7px);
+}
+@keyframes beat {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(76deg);
+  }
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.2);
+  }
+}
+@keyframes sway {
+  0%,
+  62%,
+  95%,
+  100% {
+    transform: rotate(0);
+  }
+  72% {
+    transform: rotate(9deg);
+  }
+  84% {
+    transform: rotate(-5deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #toucan:not(.still) .eye {
+    animation: blink 4.2s steps(2) infinite;
+  }
+  #toucan:not(.still, .flying) .plumes {
+    animation: sway 4.9s steps(4) infinite;
   }
 }
