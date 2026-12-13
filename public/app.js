@@ -178,7 +178,7 @@
               : "Listen to the wind on the ice";
         button
           .querySelector("use")
-          .setAttribute("href", "/assets/icons.svg?v=2#" + (active ? "pause" : "audio"));
+          .setAttribute("href", "/assets/icons.svg?v=3#" + (active ? "pause" : "audio"));
       });
     }
     function stopWind() {
@@ -220,7 +220,7 @@
         button.setAttribute("aria-pressed", playing);
         button
           .querySelector("use")
-          .setAttribute("href", "/assets/icons.svg?v=2#" + (playing ? "pause" : "play"));
+          .setAttribute("href", "/assets/icons.svg?v=3#" + (playing ? "pause" : "play"));
       });
       progress.value = audio.ended ? 0 : audio.currentTime / audio.duration || 0;
     }

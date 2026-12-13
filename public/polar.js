@@ -625,7 +625,7 @@
     motion.dataset.en = paused ? "Animate the landscape" : "Pause animation";
     motion.title = motion.dataset[document.documentElement.lang];
     motion.setAttribute("aria-label", motion.title);
-    motion.querySelector("use").setAttribute("href", "/assets/icons.svg?v=2#" + (paused ? "play" : "pause"));
+    motion.querySelector("use").setAttribute("href", "/assets/icons.svg?v=3#" + (paused ? "play" : "pause"));
     wake();
   }
   motion.addEventListener("click", () => {
