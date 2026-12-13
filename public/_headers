@@ -7,5 +7,3 @@
   Cache-Control: public, max-age=86400
 /
   Cache-Control: public, no-transform, max-age=0, must-revalidate
-/sopro/
-  Cache-Control: public, no-transform, max-age=0, must-revalidate

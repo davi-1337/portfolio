@@ -209,7 +209,6 @@ footer a,
 .links a,
 .resources a,
 .resources button,
-.more,
 h3 a,
 .voices button {
   display: inline-flex;
@@ -342,8 +341,7 @@ h3 a {
   gap: 0.32em;
 }
 h3 svg,
-.resources a svg,
-.more svg {
+.resources a svg {
   width: 0.85em;
   height: 0.85em;
 }
@@ -359,7 +357,6 @@ article + article {
   margin-top: 1.55rem;
 }
 .resources,
-.more,
 .voices {
   font-size: 0.925rem;
   font-weight: 500;
@@ -377,9 +374,6 @@ article + article {
 .resources button[aria-expanded="true"],
 .voices button[aria-pressed="true"] {
   color: var(--accent);
-}
-.more {
-  margin-top: 0.8rem;
 }
 #samples {
   padding: 0.95rem 1.12rem;
@@ -429,7 +423,6 @@ footer span:first-child {
     color: var(--link);
   }
   .resources a:hover,
-  .more:hover,
   .links a:hover,
   p a:hover {
     text-decoration: underline;
@@ -440,8 +433,7 @@ footer span:first-child {
   .alias img:hover {
     transform: rotate(22deg) scale(1.18);
   }
-  :is(h3, .resources, .more) a:hover svg,
-  .more:hover svg {
+  :is(h3, .resources) a:hover svg {
     transform: translate(2px, -2px);
   }
 }
@@ -558,49 +550,6 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
   background: var(--link);
 }
-.prose {
-  max-width: calc(41rem + 2 * var(--gutter));
-  margin-inline: auto;
-  font-size: 1.07rem;
-  line-height: 1.68;
-}
-.prose .byline {
-  font: 400 0.83rem/1.6 var(--mono);
-  color: var(--muted);
-  margin-bottom: 1.3rem;
-}
-.prose h1 {
-  font-size: clamp(1.8rem, 5vw, 2.72rem);
-  letter-spacing: -0.042em;
-  margin-bottom: 1.45rem;
-}
-.prose h2 {
-  margin: 2.15rem 0 1.15rem;
-}
-.prose article > p {
-  margin-bottom: 1.15rem;
-}
-.prose #samples {
-  margin-block: 1.6rem;
-}
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font: 400 0.92rem/1.5 var(--mono);
-  margin: 1.4rem 0;
-}
-.prose th,
-.prose td {
-  padding: 0.6rem 0.2rem;
-  border-bottom: 1px solid var(--line);
-  text-align: right;
-}
-.prose th:first-child {
-  text-align: left;
-}
-.prose td:last-child {
-  color: var(--link);
-}
 @media (max-width: 24rem) {
   .voices {
     gap: 0 0.45rem;
@@ -669,13 +618,6 @@ progress::-moz-progress-bar {
 #theme {
   min-width: 1.95rem;
 }
-.prose .preferences {
-  float: right;
-  margin-top: -0.5rem;
-}
-.prose h1 {
-  clear: both;
-}
 .profiles,
 #contact,
 #discord {
@@ -736,11 +678,6 @@ progress::-moz-progress-bar {
   .links {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .prose .preferences {
-    float: none;
-    justify-content: flex-end;
-    margin: -1.5rem 0 0.25rem;
   }
 }
 @media (max-width: 25rem) {

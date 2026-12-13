@@ -23,7 +23,6 @@
     const portrait = document.querySelector(".portrait");
     const languages = document.querySelectorAll("[data-lang]");
     const description = document.querySelector('meta[name="description"]');
-    const englishTitle = document.title;
     const englishDescription = description.content;
     function label(button, text) {
       button.title = text;
@@ -39,7 +38,6 @@
       );
       if (portrait) label(portrait, pt ? "Retrato em ASCII" : "ASCII portrait");
       document.querySelectorAll("button[data-pt]").forEach((b) => label(b, b.dataset[root.lang]));
-      document.title = (pt && document.body.dataset.ptTitle) || englishTitle;
       description.content = (pt && description.dataset.pt) || englishDescription;
     }
     languages.forEach((button) =>
