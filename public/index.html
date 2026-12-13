@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Davi Matsuyama (davi1337) · davi.fly</title>
+    <meta
+      name="description"
+      data-pt="Davi Matsuyama, davi1337 a.k.a. bolabola. Pesquisa em segurança de browsers, CTFs, IA e engenharia de machine learning."
+      content="Davi Matsuyama, davi1337 a.k.a. bolabola. Browser security research, CTF writeups, AI and ML engineering."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content="Davi Matsuyama · davi1337" />
+    <meta
+      property="og:description"
+      content="Browser security research, CTF writeups, AI and ML engineering."
+    />
+    <meta property="og:url" content="https://davi.fly/" />
+    <link rel="canonical" href="https://davi.fly/" />
+    <link rel="icon" href="/assets/ball.png" type="image/png" />
+    <link rel="preload" as="font" href="/assets/space-grotesk.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/assets/ibm-plex-sans.woff2" type="font/woff2" crossorigin />
+    <script src="/app.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#intro"
+      ><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a
+    >
+    <header>
+      <a class="home" href="#top">davi.fly</a>
+      <nav aria-label="Menu">
+        <a href="#research"><span lang="pt">pesquisa</span><span lang="en">research</span></a>
+        <a href="#projects"><span lang="pt">projetos</span><span lang="en">projects</span></a>
+        <a class="blog" href="https://davi-1337.github.io/"
+          >blog<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+        ></a>
+      </nav>
+      <div class="preferences">
+        <div class="languages" role="group" aria-label="Idioma / Language">
+          <button data-lang="pt" title="Português" aria-label="Português">PT</button>
+          <span aria-hidden="true">/</span>
+          <button data-lang="en" title="English" aria-label="English">EN</button>
+        </div>
+        <button id="theme">
+          <svg class="sun" aria-hidden="true"><use href="/assets/icons.svg#sun" /></svg>
+          <svg class="moon" aria-hidden="true"><use href="/assets/icons.svg#moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="intro">
+      <div class="bio">
+        <div class="name">
+          <h1>Davi Matsuyama</h1>
+          <p class="alias">
+            davi1337 <span>a.k.a.</span> bolabola <img src="/assets/ball.png" width="23" height="23" alt="" />
+          </p>
+        </div>
+        <button class="portrait" aria-pressed="false" aria-label="ASCII portrait">
+          <img width="400" height="400" src="/assets/davi.png" alt="Davi Matsuyama" />
+          <img width="400" height="400" src="/assets/scanlines.png" alt="" />
+        </button>
+        <div class="intro">
+          <p lang="pt">
+            Opa, sou o Davi! Sou estudante, pesquiso segurança de browsers e jogo CTF. Gosto de pegar uma
+            linha de JavaScript e ir seguindo o código até chegar no C++ que faz aquilo funcionar.
+          </p>
+          <p lang="en">
+            Hey, I’m Davi! I’m a student who researches browser security and plays CTFs. I like picking a line
+            of JavaScript and following it all the way down to the C++ that makes it work.
+          </p>
+          <p lang="pt">
+            Tô aprendendo <strong>AI e ML engineering</strong>. Ultimamente, tenho passado um bom tempo
+            ouvindo a mesma frase em português e tentando fazer uma voz sintética acertar o tom.
+          </p>
+          <p lang="en">
+            I’m learning <strong>AI and ML engineering</strong>. Lately I’ve spent a lot of time listening to
+            the same sentence in Portuguese, trying to get a synthetic voice to say it just right.
+          </p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/davi-1337"
+            ><svg aria-hidden="true"><use href="/assets/icons.svg#github" /></svg>GitHub</a
+          >
+          <a href="https://x.com/davi1337_"
+            ><svg aria-hidden="true"><use href="/assets/icons.svg#x" /></svg>Twitter</a
+          >
+          <a href="https://davi1337.gitbook.io/public"
+            ><svg aria-hidden="true"><use href="/assets/icons.svg#flag" /></svg>CTF writeups</a
+          >
+        </div>
+      </div>
+      <section id="research">
+        <h2>
+          <svg aria-hidden="true"><use href="/assets/icons.svg#shield" /></svg><span lang="pt">Pesquisa</span
+          ><span lang="en">Research</span>
+        </h2>
+        <article>
+          <div class="entry">
+            <h3>
+              <a href="https://davi-1337.github.io/posts/out-of-tune-cve-2026-3540.html"
+                >CVE-2026-3540<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ></a>
+            </h3>
+            <span class="meta">Google Chrome · WebAudio</span>
+          </div>
+          <p lang="pt">
+            Em fevereiro de 2026, reportei ao Google um bug de severidade alta no WebAudio do Chromium.
+            Escrevi sobre como escolhi o que estudar, onde perdi tempo e o que finalmente deu certo.
+          </p>
+          <p lang="en">
+            In February 2026 I reported a high-severity bug in Chromium’s WebAudio implementation to Google. I
+            wrote about how I picked what to study, where I wasted time and what finally worked.
+          </p>
+          <div class="resources">
+            <a href="https://davi-1337.github.io/posts/out-of-tune-cve-2026-3540.html"
+              ><span lang="pt">Ler Out of Tune</span><span lang="en">Read Out of Tune</span
+              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+            <a
+              href="https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop.html#:~:text=CVE%2D2026%2D3540"
+              >Chrome Releases <svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+          </div>
+        </article>
+      </section>
+      <section id="projects">
+        <h2>
+          <svg aria-hidden="true"><use href="/assets/icons.svg#code" /></svg><span lang="pt">Projetos</span
+          ><span lang="en">Projects</span>
+        </h2>
+        <article id="jaatufa">
+          <div class="entry">
+            <h3>
+              <a href="https://github.com/davi-1337/jaatufa"
+                >jaatufa<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ></a>
+            </h3>
+            <span class="meta">Rust · AST</span>
+          </div>
+          <p lang="pt">
+            Fiz uma ferramenta de linha de comando pra responder “quem chama essa função?” sem ter que
+            compilar o projeto inteiro. Ela indexa símbolos, chamadas e variáveis em C, C++ e Rust, com
+            arquivo e linha pra conferir no código.
+          </p>
+          <p lang="en">
+            A command-line tool I wrote to answer “who calls this function?” without building the entire
+            project. It indexes symbols, calls and variables in C, C++ and Rust, with file and line references
+            to check against the source.
+          </p>
+        </article>
+        <article id="sopro">
+          <div class="entry">
+            <h3>
+              <a href="/sopro/"
+                >Sopro<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+              ></a>
+            </h3>
+            <span class="meta">Python · MLX · ONNX</span>
+          </div>
+          <p lang="pt">
+            Tenta falar “eu achei que você não vinha” feliz e depois triste. O texto é idêntico. Pra estudar o
+            que muda na voz, treinei uma rede de 3.682 parâmetros que ajusta o ritmo e a entonação do Kokoro
+            em português brasileiro.
+          </p>
+          <p lang="en">
+            Try saying “I thought you weren’t coming” once happily and once sadly. Same words. To study what
+            changes in the voice, I trained a 3,682-parameter network that adjusts Kokoro’s timing and
+            intonation in Brazilian Portuguese.
+          </p>
+          <div class="resources">
+            <a href="/sopro/"
+              ><span lang="pt">Ler artigo</span><span lang="en">Read post</span
+              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+            <a href="https://github.com/davi-1337/sopro"
+              >GitHub<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+            <a href="https://huggingface.co/davia1337/Sopro-PTBR"
+              ><span lang="pt">Modelo</span><span lang="en">Model</span
+              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+            <a href="https://github.com/davi-1337/sopro/blob/main/paper/sopro.pdf"
+              ><span lang="pt">Relatório</span><span lang="en">Paper</span
+              ><svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+            <button id="listen" aria-expanded="false" aria-controls="samples">
+              <svg aria-hidden="true"><use href="/assets/icons.svg#audio" /></svg
+              ><span lang="pt">Ouvir exemplos</span><span lang="en">Listen to samples</span>
+            </button>
+          </div>
+          <div id="samples" hidden>
+            <p lang="pt">“Eu achei que você não vinha.” A mesma frase em duas vozes sintéticas.</p>
+            <p lang="en">
+              “Eu achei que você não vinha.” Two synthetic voices saying “I thought you weren’t coming.”
+            </p>
+            <div class="voices" role="group" aria-label="Bento">
+              <strong>Bento</strong>
+              <button data-voice="bento-alegre" aria-pressed="false">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                ><span lang="pt">Alegre</span><span lang="en">Happy</span>
+              </button>
+              <button data-voice="bento-triste" aria-pressed="false">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                ><span lang="pt">Triste</span><span lang="en">Sad</span>
+              </button>
+            </div>
+            <div class="voices" role="group" aria-label="Luma">
+              <strong>Luma</strong>
+              <button data-voice="luma-alegre" aria-pressed="false">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                ><span lang="pt">Alegre</span><span lang="en">Happy</span>
+              </button>
+              <button data-voice="luma-triste" aria-pressed="false">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg
+                ><span lang="pt">Triste</span><span lang="en">Sad</span>
+              </button>
+            </div>
+            <progress aria-hidden="true" value="0" max="1"></progress>
+            <div id="audio-error" role="status" hidden>
+              <span lang="pt">Não consegui reproduzir o áudio. Tente de novo.</span
+              ><span lang="en">Couldn’t play the sample. Try again.</span>
+            </div>
+            <audio preload="none"></audio>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 davi1337</span>
+      <a href="https://github.com/davi-1337/portfolio"
+        ><span lang="pt">código</span><span lang="en">source</span></a
+      >
+      <a href="#top"
+        ><span lang="pt">topo</span><span lang="en">top</span
+        ><svg aria-hidden="true"><use href="/assets/icons.svg#up" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why did Bento sound the same happy or sad? · davi.fly</title>
+    <meta
+      name="description"
+      data-pt="O que aprendi medindo a entonação de duas vozes sintéticas em português brasileiro. Um experimento com o Sopro."
+      content="What I learned measuring pitch in two Brazilian Portuguese synthetic voices. An experiment with Sopro."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://davi.fly/sopro/" />
+    <link rel="icon" href="/assets/ball.png" type="image/png" />
+    <script src="/app.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-pt-title="Por que o Bento falava feliz e triste do mesmo jeito? · davi.fly">
+    <a class="skip" href="#intro"
+      ><span lang="pt">Pular para o texto</span><span lang="en">Skip to article</span></a
+    >
+    <header>
+      <a class="home" href="/">davi.fly</a>
+      <nav aria-label="Menu">
+        <a href="/#research"><span lang="pt">pesquisa</span><span lang="en">research</span></a>
+        <a href="/#projects"><span lang="pt">projetos</span><span lang="en">projects</span></a>
+        <a class="blog" href="https://davi-1337.github.io/"
+          >blog<svg aria-hidden="true"><use href="/assets/icons.svg#external" /></svg
+        ></a>
+      </nav>
+      <div class="preferences">
+        <div class="languages" role="group" aria-label="Idioma / Language">
+          <button data-lang="pt" title="Português" aria-label="Português">PT</button>
+          <span aria-hidden="true">/</span>
+          <button data-lang="en" title="English" aria-label="English">EN</button>
+        </div>
+        <button id="theme">
+          <svg class="sun" aria-hidden="true"><use href="/assets/icons.svg#sun" /></svg>
+          <svg class="moon" aria-hidden="true"><use href="/assets/icons.svg#moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="intro" class="prose">
+      <article>
+        <div class="byline">
+          <a href="/#sopro">← Sopro</a> · davi1337 · <time datetime="2026-12-13">2026-12-13</time>
+        </div>
+        <h1>
+          <span lang="pt">Por que o Bento falava feliz e triste do mesmo jeito?</span
+          ><span lang="en">Why did Bento sound the same happy or sad?</span>
+        </h1>
+        <p lang="pt">
+          Se eu te mandar dois áudios e você transcrever os dois certinho, como é que eu descubro em qual
+          deles você achou que eu tava feliz?
+        </p>
+        <p lang="en">
+          If I send you two voice notes and you transcribe both perfectly, how do I tell which one made you
+          think I was happy?
+        </p>
+        <p lang="pt">
+          Eu tava fazendo o <a href="https://github.com/davi-1337/sopro">Sopro</a>, um projeto de síntese de
+          voz em português, e esbarrei nisso. Com a Luma dava pra ouvir a mudança. Com o Bento parecia que eu
+          tinha dado play duas vezes no mesmo arquivo. Dá uma ouvida em como ficou depois do ajuste.
+        </p>
+        <p lang="en">
+          I ran into this while building <a href="https://github.com/davi-1337/sopro">Sopro</a>, a speech
+          synthesis project for Brazilian Portuguese. I could hear the difference with Luma. With Bento it
+          felt like I’d hit play on the same file twice. Here’s how they sound after the fix.
+        </p>
+        <div id="samples">
+          <p lang="pt">“Eu achei que você não vinha.” A mesma frase em duas vozes sintéticas.</p>
+          <p lang="en">
+            “Eu achei que você não vinha.” Two synthetic voices saying “I thought you weren’t coming.”
+          </p>
+          <div class="voices" role="group" aria-label="Bento">
+            <strong>Bento</strong>
+            <button data-voice="bento-alegre" aria-pressed="false">
+              <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg><span lang="pt">Alegre</span
+              ><span lang="en">Happy</span>
+            </button>
+            <button data-voice="bento-triste" aria-pressed="false">
+              <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg><span lang="pt">Triste</span
+              ><span lang="en">Sad</span>
+            </button>
+          </div>
+          <div class="voices" role="group" aria-label="Luma">
+            <strong>Luma</strong>
+            <button data-voice="luma-alegre" aria-pressed="false">
+              <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg><span lang="pt">Alegre</span
+              ><span lang="en">Happy</span>
+            </button>
+            <button data-voice="luma-triste" aria-pressed="false">
+              <svg aria-hidden="true"><use href="/assets/icons.svg#play" /></svg><span lang="pt">Triste</span
+              ><span lang="en">Sad</span>
+            </button>
+          </div>
+          <progress aria-hidden="true" value="0" max="1"></progress>
+          <div id="audio-error" role="status" hidden>
+            <span lang="pt">Não consegui reproduzir o áudio. Tente de novo.</span
+            ><span lang="en">Couldn’t play the sample. Try again.</span>
+          </div>
+          <audio preload="none"></audio>
+        </div>
+        <h2><span lang="pt">O que eu treinei</span><span lang="en">What I trained</span></h2>
+        <p lang="pt">
+          Congelei os pesos do <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> e fiz ele
+          ler as mesmas frases que pessoas tinham gravado pro
+          <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>. Dividi a fala em oito janelas e
+          medi a frequência fundamental (F0) em cada uma. Isso me dava uma curva de como a voz subia e descia
+          ao longo da frase.
+        </p>
+        <p lang="en">
+          I froze the weights of <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> and had it
+          read sentences that people had recorded for
+          <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>. I split each utterance into
+          eight windows and measured the fundamental frequency (F0) in each one. That gave me a curve showing
+          how pitch rose and fell across the sentence.
+        </p>
+        <p lang="pt">
+          A parte que eu treinei tem <strong>3.682 parâmetros</strong>. Uma saída prevê oito correções de
+          altura, a outra estima quanto mudar a duração. Apliquei as duas no grafo ONNX antes de gerar o
+          áudio. Até aqui, o objetivo era aproximar a leitura da gravação humana. Escolher uma emoção era
+          outra etapa.
+        </p>
+        <p lang="en">
+          The part I trained has <strong>3,682 parameters</strong>. One output predicts eight pitch
+          corrections. The other estimates how much to adjust the duration. I applied both in the ONNX graph
+          before generating the waveform. So far the goal was to get closer to the human recording. Choosing
+          an emotion was a separate step.
+        </p>
+        <h2><span lang="pt">Onde o Bento se perdeu</span><span lang="en">Where Bento got stuck</span></h2>
+        <p lang="pt">
+          Pra evitar que a voz saísse do tom, eu limitava o ajuste de cada emoção separadamente. Imagina duas
+          notas que passam do mesmo teto. Uma passa por pouco e a outra passa muito. Depois do corte, as duas
+          viram a mesma nota. Era esse o tipo de diferença que eu tava apagando.
+        </p>
+        <p lang="en">
+          To keep each voice in range, I limited each emotion’s pitch adjustment independently. Imagine two
+          notes above the same ceiling. One barely crosses it, the other overshoots by a mile. Clip them both
+          and you get the same note. That’s the kind of difference I was erasing.
+        </p>
+        <p lang="pt">
+          Passei a ajustar o par tentando preservar a distância entre as duas leituras dentro do intervalo da
+          voz. Separei seis frases e medi quanto a versão alegre ficava acima da triste, em semitons. Aqui vai
+          a mediana de cada voz.
+        </p>
+        <p lang="en">
+          I adjusted the pair together to preserve the gap within each voice’s range. On six held-out
+          sentences, I measured how much higher the happy reading was than the sad one, in semitones. Here’s
+          the median for each voice.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span lang="pt">Voz</span><span lang="en">Voice</span></th>
+              <th scope="col"><span lang="pt">Antes</span><span lang="en">Before</span></th>
+              <th scope="col"><span lang="pt">Depois</span><span lang="en">After</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Bento</th>
+              <td><span lang="pt">0,68</span><span lang="en">0.68</span></td>
+              <td><span lang="pt">3,65</span><span lang="en">3.65</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Luma</th>
+              <td><span lang="pt">3,36</span><span lang="en">3.36</span></td>
+              <td><span lang="pt">3,56</span><span lang="en">3.56</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p lang="pt">
+          Agora vem a parte daora. Se eu olhasse só pra taxa de erro de palavras, teria jogado a mudança fora.
+          Foram seis edições em 240 palavras nas duas versões. O reconhecedor tava respondendo se o Bento
+          disse a frase certa. Eu queria saber se dava pra ouvir que ele tava feliz.
+        </p>
+        <p lang="en">
+          Here’s the fun part. If I’d looked only at word error rate, I would’ve thrown the change away. Both
+          versions had six edits in 240 words. The recognizer was telling me whether Bento said the right
+          words. I wanted to know if you could hear that he was happy.
+        </p>
+        <p lang="pt">
+          A diferença de altura ficou maior. Pra saber se isso convence alguém, meu próximo teste seria
+          esconder os rótulos, embaralhar as gravações e pedir pra cada pessoa escolher qual das duas parece
+          mais alegre. E deixar ela responder “pra mim deu na mesma”.
+        </p>
+        <p lang="en">
+          The pitch gap got wider. To find out whether that convinced anyone, my next test would be to hide
+          the labels, shuffle the recordings and ask listeners which one sounds happier. I’d give them the
+          option to say “they sound the same to me.”
+        </p>
+        <div class="resources">
+          <a href="https://github.com/davi-1337/sopro">GitHub ↗</a>
+          <a href="https://github.com/davi-1337/sopro/blob/main/docs/TRAINING.md"
+            ><span lang="pt">Treino ↗</span><span lang="en">Training ↗</span></a
+          >
+          <a href="https://github.com/davi-1337/sopro/blob/main/results/holdout-independent-sopro.json"
+            ><span lang="pt">Dados antes ↗</span><span lang="en">Before ↗</span></a
+          >
+          <a href="https://github.com/davi-1337/sopro/blob/main/results/holdout-contrast-sopro.json"
+            ><span lang="pt">Dados depois ↗</span><span lang="en">After ↗</span></a
+          >
+        </div>
+        <a class="more" href="/#projects"
+          ><span lang="pt">← Voltar aos projetos</span><span lang="en">← Back to projects</span></a
+        >
+      </article>
+    </main>
+    <footer>
+      <span>© 2026 davi1337</span>
+      <a href="https://github.com/davi-1337/portfolio"
+        ><span lang="pt">código</span><span lang="en">source</span></a
+      >
+      <a href="#top"
+        ><span lang="pt">topo</span><span lang="en">top</span
+        ><svg aria-hidden="true"><use href="/assets/icons.svg#up" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

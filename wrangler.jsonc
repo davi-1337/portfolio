@@ -1,0 +1,16 @@
+{
+  "name": "davi-fly-portfolio",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/assets/*", "!/app.js", "!/style.css"]
+  },
+  "routes": [
+    { "pattern": "davi.fly", "custom_domain": true },
+    { "pattern": "www.davi.fly", "custom_domain": true }
+  ]
+}
